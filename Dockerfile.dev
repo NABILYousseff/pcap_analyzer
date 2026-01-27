@@ -1,0 +1,23 @@
+FROM gcc:12-bookworm
+
+# Installation des outils de développement
+RUN apt-get update && apt-get install -y \
+    libpcap-dev \
+    uthash-dev \
+    make \
+    gdb \
+    valgrind \
+    nano \
+    vim \
+    tcpdump \
+    tree \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+COPY . .
+
+#Test
+RUN make && make clean
+
+CMD ["/bin/bash"]
